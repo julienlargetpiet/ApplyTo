@@ -1,0 +1,21 @@
+{
+  "letter": {
+    "name": "Julien Larget-Piet",
+    "email": "",
+    "phone": "",
+    "city": "Poissy, France",
+    "company": "",
+    "company_city": "",
+    "date": "",
+    "subject": "Spontaneous application",
+    "salutation": "Dear Hiring Manager,",
+    "body": [
+      "Currently completing a Master's degree, with an academic background in Data Mining, I am looking for an opportunity to apply my technical skills and contribute to challenging projects in data engineering, software development and system architecture.",
+      "Alongside my academic studies, I independently design and develop open-source software. My personal projects include a web crawling and archiving infrastructure, a search engine based on inverted indexing and BM25 ranking, and a static website generation engine written in Go. These projects have allowed me to develop practical skills in Python, Go, SQL, database architecture, data processing and Linux system administration.",
+      "I have a particular interest in understanding how technologies work internally, rather than simply using existing solutions. I enjoy exploring algorithms, designing software architectures and addressing technical challenges with an emphasis on simplicity, performance and maintainability.",
+      "Curious, autonomous and passionate about computer science, I regularly explore new technologies and share my technical discoveries through my personal blog, julienlargetpiet.tech. I also manage my own server infrastructure, reflecting my interest in self-hosting, open-source software and technological independence.",
+      "I would welcome the opportunity to contribute to your organization, further develop my technical expertise and discuss how my skills and personal initiatives could benefit your team."
+    ],
+    "closing": "Yours sincerely,"
+  }
+}

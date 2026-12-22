@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{pagecolor}
+\usepackage[hidelinks]{hyperref}
+
+% Blog-inspired palette
+\definecolor{accent}{HTML}{B7473D}
+\definecolor{accenthover}{HTML}{96362E}
+\definecolor{brutalink}{HTML}{292521}
+\definecolor{brutalshadow}{HTML}{191817}
+\definecolor{paperbg}{HTML}{F4EFE8}
+\definecolor{cardbg}{HTML}{FAF6F1}
+\definecolor{muted}{HTML}{5F5953}
+
+\pagecolor{paperbg}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.75em}
+\setstretch{1.12}
+
+\begin{document}
+
+\color{brutalink}
+
+% Candidate information
+{\sffamily\bfseries\fontsize{24}{28}\selectfont ((( name )))\par}
+
+\vspace{0.15cm}
+
+{\small\color{muted}
+((* if email *))
+\href{mailto:((( email )))}{((( email )))}\par
+((* endif *))
+((* if phone *))
+((( phone )))\par
+((* endif *))
+((* if city *))
+((( city )))\par
+((* endif *))
+}
+
+\vspace{0.35cm}
+
+% Separator
+\noindent\color{brutalink}\rule{\textwidth}{1.2pt}
+\hspace*{-\textwidth}\color{accent}\rule{3.2cm}{1.2pt}
+
+\vspace{0.7cm}
+
+% Recipient
+\begin{flushright}
+((* if company *))
+{\sffamily\bfseries ((( company )))}\par
+((* endif *))
+((* if company_city *))
+{\color{muted}((( company_city )))}\par
+((* endif *))
+
+\vspace{0.35cm}
+
+((* if date *))
+\raisebox{0pt}[0pt][0pt]{%
+  \hspace{0pt}\rotatebox{2.5}{%
+    \fcolorbox{brutalink}{cardbg}{%
+      \hspace{0.6em}{\small\bfseries\color{accenthover}((( date )))}
+      \hspace{0.6em}}}}
+((* endif *))
+\end{flushright}
+
+\vspace{0.8cm}
+
+% Subject
+\noindent
+{\color{brutalshadow}\rule{\dimexpr\textwidth-0.15cm}{1.1cm}}
+
+\vspace{-1.02cm}
+\hspace{0.15cm}
+\fcolorbox{brutalink}{cardbg}{%
+\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+\vspace{0.18cm}
+\hspace{0.2cm}\textcolor{accent}{\rule{0.55em}{0.55em}}\hspace{0.6em}%
+{\sffamily\bfseries Subject: ((( subject )))}
+\vspace{0.18cm}
+}}
+
+\vspace{0.8cm}
+
+% Salutation
+((* if salutation *))
+((( salutation )))
+((* else *))
+Dear Hiring Manager,
+((* endif *))
+
+\vspace{0.35cm}
+
+% Cover letter body
+\justifying
+
+((* for paragraph in body *))
+((( paragraph )))
+
+\par
+((* endfor *))
+
+\vspace{0.7cm}
+
+% Closing
+((* if closing *))
+((( closing )))
+((* else *))
+Sincerely,
+((* endif *))
+
+\vspace{0.55cm}
+
+{\color{accent}\rule{0.55em}{0.55em}}\hspace{0.5em}{\sffamily\bfseries ((( name )))}
+
+\end{document}

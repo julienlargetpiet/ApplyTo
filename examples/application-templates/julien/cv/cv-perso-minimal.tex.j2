@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+
+% Blog design tokens (light theme)
+\definecolor{accent}{HTML}{B7473D}
+\definecolor{accentHover}{HTML}{96362E}
+\definecolor{brutalInk}{HTML}{292521}
+\definecolor{brutalShadow}{HTML}{191817}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{soft}{HTML}{F7F4F0}
+\definecolor{muted}{HTML}{605A55}
+
+% Typography and page settings
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlist[itemize]{noitemsep,topsep=2pt,leftmargin=1.35em,
+  label=\textcolor{accent}{\rule[0.15ex]{0.42em}{0.42em}}}
+
+% Square pixel marker, shared with the cover letter
+\newcommand{\pixelmarker}{%
+  \leavevmode%
+  \rlap{\hspace{1.5pt}{\color{brutalShadow}\rule[-1pt]{0.62em}{0.62em}}}%
+  {\color{accent}\rule[0.04em]{0.62em}{0.62em}}\hspace{0.55em}%
+}
+
+% Three-pixel motif, shared with the cover letter
+\newcommand{\pixeltrail}{%
+  \begin{picture}(31,15)
+    \put(2,2){\color{brutalShadow}\rule{7pt}{7pt}}
+    \put(0,4){\color{accent}\rule{7pt}{7pt}}
+    \put(13,5){\color{brutalShadow}\rule{7pt}{7pt}}
+    \put(11,7){\color{brutalInk}\rule{7pt}{7pt}}
+    \put(24,2){\color{brutalShadow}\rule{7pt}{7pt}}
+    \put(22,4){\color{accent}\rule{7pt}{7pt}}
+  \end{picture}%
+}
+
+% Neo-brutalist separator with a red accent segment
+\newcommand{\brutalrule}{%
+  \noindent
+  {\color{accent}\rule{1.3cm}{3pt}}%
+  {\color{brutalInk}\rule{\dimexpr\linewidth-1.3cm\relax}{3pt}}\par
+}
+
+% Square-cornered panel with a solid offset shadow
+\newsavebox{\brutalboxstorage}
+\newcommand{\brutalbox}[1]{%
+  \par\noindent\begingroup
+  \setlength{\fboxrule}{1.5pt}%
+  \setlength{\fboxsep}{10pt}%
+  \sbox{\brutalboxstorage}{%
+    \fcolorbox{brutalInk}{soft}{%
+      \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule-5pt\relax}{\relax #1}%
+    }%
+  }%
+  \rlap{\hspace{5pt}\raisebox{-5pt}{%
+    {\color{brutalShadow}\rule[-\dp\brutalboxstorage]%
+      {\wd\brutalboxstorage}%
+      {\dimexpr\ht\brutalboxstorage+\dp\brutalboxstorage\relax}}}}%
+  \usebox{\brutalboxstorage}\par
+  \endgroup
+}
+
+% Compact section headings with pixel markers and thin rules
+\titleformat{\section}[block]
+  {\large\bfseries\color{brutalInk}}
+  {}{0pt}{\pixelmarker}
+  [\vspace{2pt}{\color{brutalInk}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{12pt}{5pt}
+
+% Entry heading: flexible text column and right-aligned period
+\newcommand{\cventry}[3]{%
+  \par\noindent
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{\hspace{0.8em}}r@{}}
+    \textbf{\relax #1} \textcolor{muted}{---} #2 & {\small\color{muted}#3}
+  \end{tabularx}\par
+}
+
+\begin{document}
+
+\color{brutalInk}
+\pagecolor{paper}
+
+% Candidate information
+\brutalbox{%
+  \noindent
+  \makebox[33pt]{}\hfill
+  \begin{minipage}[c]{\dimexpr\linewidth-84pt\relax}
+    \centering\bfseries\fontsize{27}{31}\selectfont ((( name )))\par
+  \end{minipage}\hfill
+  \begin{minipage}[c]{33pt}
+    \raggedleft\pixeltrail
+  \end{minipage}\par
+  \vspace{3pt}
+  {\centering\large\color{muted}((( headline )))\par}
+}
+
+\vspace{0.15cm}
+\brutalrule
+
+\section*{Coordonnées}
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+  \textbf{Email} &
+  \href{mailto:j.larget-piet@proton.me}{j.larget-piet@proton.me} \\
+  \textbf{Téléphone} & 07 89 59 77 18 \\
+  \textbf{Adresse} & 9 rue Maryse Bastié \\
+  \textbf{Date de naissance} & 2 juillet 2003 \\
+  \textbf{Site personnel} &
+  \href{https://julienlargetpiet.tech}{julienlargetpiet.tech} \\
+  \textbf{GitHub} &
+  \href{https://github.com/julienlargetpiet}{github.com/julienlargetpiet} \\
+\end{tabularx}
+
+\section*{Profil}
+((( summary )))
+
+\section*{Formation}
+((* for item in education *))
+\cventry{((( item.degree )))}{((( item.institution )))}{((( item.period )))}
+((* endfor *))
+
+\section*{Expériences}
+((* for item in experience *))
+\cventry{((( item.position )))}{((( item.company )))}{((( item.period )))}
+\begin{itemize}
+((* for achievement in item.achievements *))
+\item ((( achievement )))
+((* endfor *))
+\end{itemize}
+((* endfor *))
+
+\section*{Compétences}
+((( skills )))
+
+\end{document}
+
+
