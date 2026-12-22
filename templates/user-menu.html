@@ -1,0 +1,25 @@
+<div class="user-menu">
+
+    {% if g.user %}
+
+        <span class="username">
+            {{ g.user["username"] }}
+        </span>
+
+        <form method="POST"
+              action="{{ url_for('auth.logout') }}">
+
+            <input type="hidden"
+                   name="token"
+                   value="{{ token }}">
+
+            <button type="submit"
+                    class="logout-button">
+                Logout
+            </button>
+
+        </form>
+
+    {% endif %}
+
+</div>

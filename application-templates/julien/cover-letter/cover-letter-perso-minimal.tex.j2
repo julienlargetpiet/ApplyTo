@@ -1,0 +1,186 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+\usepackage{ragged2e}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+
+% Blog design tokens (light theme)
+\definecolor{accent}{HTML}{B7473D}
+\definecolor{accentHover}{HTML}{96362E}
+\definecolor{brutalInk}{HTML}{292521}
+\definecolor{brutalShadow}{HTML}{191817}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{soft}{HTML}{F7F4F0}
+\definecolor{muted}{HTML}{605A55}
+
+% Typography and page settings
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\setstretch{1.12}
+
+% Square pixel marker, inspired by the article headings
+\newcommand{\pixelmarker}{%
+  \leavevmode%
+  \rlap{\hspace{1.5pt}{\color{brutalShadow}\rule[-1pt]{0.62em}{0.62em}}}%
+  {\color{accent}\rule[0.04em]{0.62em}{0.62em}}\hspace{0.55em}%
+}
+
+% Small pixel motif, inspired by the blog's matrix header
+\newcommand{\pixeltrail}{%
+  \begin{picture}(31,15)
+    \put(2,2){\color{brutalShadow}\rule{7pt}{7pt}}
+    \put(0,4){\color{accent}\rule{7pt}{7pt}}
+    \put(13,5){\color{brutalShadow}\rule{7pt}{7pt}}
+    \put(11,7){\color{brutalInk}\rule{7pt}{7pt}}
+    \put(24,2){\color{brutalShadow}\rule{7pt}{7pt}}
+    \put(22,4){\color{accent}\rule{7pt}{7pt}}
+  \end{picture}%
+}
+
+% Neo-brutalist separator with a red accent segment
+\newcommand{\brutalrule}{%
+  \noindent
+  {\color{accent}\rule{1.3cm}{3pt}}%
+  {\color{brutalInk}\rule{\dimexpr\linewidth-1.3cm\relax}{3pt}}\par
+}
+
+% Square-cornered panel with a solid offset shadow
+\newsavebox{\brutalboxstorage}
+\newcommand{\brutalbox}[1]{%
+  \par\noindent\begingroup
+  \setlength{\fboxrule}{1.5pt}%
+  \setlength{\fboxsep}{10pt}%
+  \sbox{\brutalboxstorage}{%
+    \fcolorbox{brutalInk}{soft}{%
+      \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule-5pt\relax}{\relax #1}%
+    }%
+  }%
+  \rlap{\hspace{5pt}\raisebox{-5pt}{%
+    {\color{brutalShadow}\rule[-\dp\brutalboxstorage]%
+      {\wd\brutalboxstorage}%
+      {\dimexpr\ht\brutalboxstorage+\dp\brutalboxstorage\relax}}}}%
+  \usebox{\brutalboxstorage}\par
+  \endgroup
+}
+
+% Slightly tilted date tag with a hard offset shadow
+\newsavebox{\datestorage}
+\newcommand{\datetag}[1]{%
+  \begingroup
+  \setlength{\fboxsep}{5pt}%
+  \setlength{\fboxrule}{1pt}%
+  \sbox{\datestorage}{%
+    \fcolorbox{brutalInk}{soft}{\small\bfseries\color{accentHover}#1}}%
+  \rotatebox[origin=c]{-3}{%
+    \rlap{\hspace{2.5pt}\raisebox{-2.5pt}{%
+      \color{brutalShadow}\rule[-\dp\datestorage]{\wd\datestorage}%
+        {\dimexpr\ht\datestorage+\dp\datestorage\relax}}}%
+    \usebox{\datestorage}\hspace{2.5pt}}%
+  \endgroup
+}
+
+\begin{document}
+
+\color{brutalInk}
+
+% Candidate information
+\noindent
+\begin{minipage}[c]{\dimexpr\linewidth-42pt\relax}
+  \raggedright\bfseries\fontsize{27}{31}\selectfont ((( name )))\par
+\end{minipage}\hfill
+\begin{minipage}[c]{33pt}
+  \raggedleft\pixeltrail
+\end{minipage}\par
+
+\vspace{0.1cm}
+
+\begingroup
+\small\color{muted}
+\setlength{\parskip}{2pt}
+
+((* if email *))
+\href{mailto:((( email )))}{((( email )))}\par
+((* endif *))
+
+((* if phone *))
+((( phone )))\par
+((* endif *))
+
+((* if city *))
+((( city )))\par
+((* endif *))
+
+\endgroup
+
+\vspace{0.25cm}
+\brutalrule
+\vspace{0.4cm}
+
+% Recipient
+\begin{flushright}
+\setlength{\parskip}{2pt}
+
+((* if company *))
+{\large\bfseries ((( company )))}\par
+((* endif *))
+
+((* if company_city *))
+{\color{muted}((( company_city )))}\par
+((* endif *))
+
+((* if date *))
+\vspace{0.2cm}
+\datetag{((( date )))}\par
+((* endif *))
+
+\end{flushright}
+
+\vspace{0.4cm}
+
+% Subject
+\brutalbox{\large\bfseries\pixelmarker Subject: ((( subject )))}
+
+\vspace{0.35cm}
+
+% Salutation
+((* if salutation *))
+((( salutation )))
+((* else *))
+Dear Hiring Manager,
+((* endif *))
+
+\vspace{0.2cm}
+
+% Cover letter body
+\justifying
+
+((* for paragraph in body *))
+((( paragraph )))
+
+\par
+((* endfor *))
+
+\vspace{0.35cm}
+
+% Closing
+((* if closing *))
+((( closing )))
+((* else *))
+Sincerely,
+((* endif *))
+
+\vspace{0.3cm}
+
+{\bfseries\pixelmarker ((( name )))}
+
+\end{document}

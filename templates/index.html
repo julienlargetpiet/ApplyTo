@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Application Generator</title>
+
+    <link rel="icon" type="image/png"
+          href="{{ url_for('static', filename='favicon/favicon.png') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script defer
+            src="{{ url_for('static', filename='js/main.js') }}">
+    </script>
+
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Application Generator</h1>
+
+        <nav class="navigation">
+        
+            <div class="navigation-links">
+        
+                <a href="{{ url_for('files.index') }}">
+                    Manage Files
+                </a>
+        
+            </div>
+        
+            {% include "user-menu.html" %}
+        
+        </nav>
+
+
+        <form id="application-form"
+              method="POST"
+              action="/"
+              autocomplete="off">
+
+            <input type="hidden"
+               name="token"
+               value="{{ token }}">
+
+            <fieldset>
+
+                <legend>LLM Configuration</legend>
+
+                <label for="model">Model</label>
+
+                <input
+                    type="text"
+                    id="model"
+                    name="LLM_MODEL"
+                    placeholder="Model identifier"
+                    required
+                >
+
+                <label for="api-key">API Key</label>
+
+                <input
+                    type="password"
+                    id="api-key"
+                    name="LLM_API"
+                    placeholder="API key"
+                    autocomplete="off"
+                    required
+                >
+
+                <label for="endpoint">API Endpoint</label>
+
+                <input
+                    type="url"
+                    id="endpoint"
+                    name="LLM_URL_ENDPOINT"
+                    placeholder="https://api.example.com/v1"
+                    required
+                >
+
+            </fieldset>
+
+            <fieldset>
+
+                <legend>Reference Documents</legend>
+
+                <label for="cv">CV</label>
+
+                <select id="cv" name="cv" required>
+
+                    {% for file in cvs %}
+                        <option value="{{ file }}">
+                            {{ file }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <label for="letter">Cover Letter</label>
+
+                <select id="letter" name="letter" required>
+
+                    {% for file in letters %}
+                        <option value="{{ file }}">
+                            {{ file }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <label for="instructions">Instructions</label>
+
+                <select id="instructions"
+                        name="instructions"
+                        required>
+
+                    {% for file in instructions %}
+                        <option value="{{ file }}">
+                            {{ file }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+            </fieldset>
+
+            <fieldset>
+            
+                <legend>Document Templates</legend>
+            
+                <label for="cv-template">CV Template</label>
+            
+                <select id="cv-template" name="cv_template" required>
+            
+                    {% for file in cv_templates %}
+                        <option value="{{ file }}">
+                            {{ file }}
+                        </option>
+                    {% endfor %}
+            
+                </select>
+            
+                <label for="letter-template">Cover Letter Template</label>
+            
+                <select id="letter-template" name="letter_template" required>
+            
+                    {% for file in letter_templates %}
+                        <option value="{{ file }}">
+                            {{ file }}
+                        </option>
+                    {% endfor %}
+            
+                </select>
+            
+            </fieldset>
+
+
+            <fieldset>
+
+                <legend>Job Offer</legend>
+
+                <textarea
+                    id="offer"
+                    name="offer"
+                    aria-label="Job offer"
+                    placeholder="Paste the job description here..."
+                    maxlength="40000"
+                    rows="15"
+                    required
+                ></textarea>
+
+            </fieldset>
+
+            <button type="submit" id="generate">
+                Generate Application
+            </button>
+
+            <p id="status" role="status"></p>
+
+        </form>
+
+        <section id="results" hidden>
+
+            <h2>Generated Documents</h2>
+
+            <div class="documents">
+
+                <article>
+
+                    <h3>CV</h3>
+
+                    <iframe
+                        id="cv-preview"
+                        title="CV preview">
+                    </iframe>
+
+                    <a id="cv-download"
+                       download="cv.pdf">
+                        Download CV
+                    </a>
+
+                </article>
+
+                <article>
+
+                    <h3>Cover Letter</h3>
+
+                    <iframe
+                        id="letter-preview"
+                        title="Cover letter preview">
+                    </iframe>
+
+                    <a id="letter-download"
+                       download="cover-letter.pdf">
+                        Download Cover Letter
+                    </a>
+
+                </article>
+
+            </div>
+
+            <article>
+
+                <h3>Email</h3>
+
+                <textarea
+                    id="mail-preview"
+                    aria-label="Generated email"
+                    rows="12"
+                ></textarea>
+
+                <button type="button" id="copy-mail">
+                    Copy Email
+                </button>
+
+            </article>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

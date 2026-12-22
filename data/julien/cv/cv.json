@@ -1,0 +1,54 @@
+{
+  "cv": {
+    "name": "Julien Larget-Piet",
+    "headline": "Data Engineer | Software Development & Systems Architecture | Permanent Position",
+    "summary": "Currently pursuing a Master's-level program in Data Engineering, I hold a vocational bachelor's degree in Data Mining. Passionate about computer science, algorithms and software architecture, I independently design and develop open-source solutions. I am particularly interested in data processing systems, software performance and self-hosted infrastructures.",
+    "education": [
+      {"degree": "Master's-level program in Data Engineering", "institution": "ESSIN, Paris", "period": ""},
+      {"degree": "Vocational Bachelor's Degree in Data Mining", "institution": "Université Gustave Eiffel, Noisy-Champs", "period": "2024"},
+      {"degree": "Higher National Technical Diploma (BTS) in Chemistry", "institution": "", "period": "2022–2023"},
+      {"degree": "French Baccalaureate, specializing in Mathematics and Physics-Chemistry", "institution": "", "period": "2021"}
+    ],
+    "experience": [
+      {
+        "position": "Apprentice in Corporate Mobile Phone Fleet Management",
+        "company": "",
+        "period": "",
+        "achievements": ["Assisted in managing corporate mobile phone fleets"]
+      },
+      {
+        "position": "Data Analysis and Visualization Intern",
+        "company": "DreamRs, Courbevoie",
+        "period": "2024 — 6 months",
+        "achievements": [
+          "Designed a dashboard tracking global electricity consumption trends",
+          "Processed and analyzed large datasets",
+          "Visualized and presented statistical data"
+        ]
+      },
+      {
+        "position": "Chemical Analysis Intern",
+        "company": "Quad Services, Achères",
+        "period": "2023 — 2 months",
+        "achievements": [
+          "Analyzed benzene content in plastic materials",
+          "Processed and interpreted experimental data"
+        ]
+      },
+      {
+        "position": "Independent Open-Source Software Developer",
+        "company": "Personal Projects",
+        "period": "2025–Present",
+        "achievements": [
+          "Developed Statix, a static website generation and management engine written in Go",
+          "Designed Eagle-Search, an incremental web crawler enabling historical archiving of web resources",
+          "Developed Eagle-Query, a search engine based on inverted indexing and the BM25 ranking algorithm",
+          "Designed and optimized data storage, indexing and retrieval systems",
+          "Managed a self-hosted web infrastructure running Linux and Nginx",
+          "Authored technical articles on algorithms, programming, mathematics and systems architecture"
+        ]
+      }
+    ],
+    "skills": "Programming Languages: Python, Go, Rust, C, C++, R, Java, SQL. Databases: SQLite, MySQL, SQL/NoSQL, data modeling and indexing. Data Engineering: data collection, processing, storage and retrieval, web crawling, statistics, Machine Learning, Business Intelligence. Computer Science: algorithms, concurrent programming, multithreading, networking, software architecture, functional programming. Infrastructure: Linux, Nginx, server administration, Git, self-hosting. Languages: French, English (TOEIC 745/990), Spanish (B2)."
+  }
+}

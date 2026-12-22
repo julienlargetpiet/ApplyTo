@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Files</title>
+
+    <link rel="icon" type="image/png"
+          href="{{ url_for('static', filename='favicon/favicon.png') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <main>
+
+        <h1>Manage Files</h1>
+
+
+        <nav class="navigation">
+        
+            <div class="navigation-links">
+        
+                <a href="{{ url_for('index') }}">
+                    Generator
+                </a>
+        
+                <a href="{{ url_for('files.index') }}">
+                    Manage Files
+                </a>
+        
+                {% if folder is defined and folder.startswith("templates/") %}
+        
+                    <a href="{{ url_for('files.templates') }}">
+                        Application Templates
+                    </a>
+        
+                {% endif %}
+        
+                {% if filename is defined %}
+        
+                    <a href="{{ url_for('files.browse', folder=folder) }}">
+                        {{ folder }}
+                    </a>
+        
+                {% endif %}
+        
+            </div>
+        
+            {% include "user-menu.html" %}
+        
+        </nav> 
+
+        <!-- Directory selection -->
+
+        {% if menu is defined %}
+
+            <section class="directory-grid">
+
+                {% for key, label in menu.items() %}
+
+                    {% if key == "templates" %}
+
+                        <a class="directory-card"
+                           href="{{ url_for('files.templates') }}">
+
+                            {{ label }}
+
+                        </a>
+
+                    {% else %}
+
+                        <a class="directory-card"
+                           href="{{ url_for('files.browse', folder=key) }}">
+
+                            {{ label }}
+
+                        </a>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </section>
+
+
+        <!-- File listing -->
+
+        {% elif filenames is defined %}
+
+            <h2>{{ folder }}</h2>
+
+            <form method="POST"
+                  action="{{ url_for('files.upload', folder=folder) }}"
+                  enctype="multipart/form-data">
+
+                <fieldset>
+
+                    <legend>Upload File</legend>
+
+                    <input type="hidden"
+                           name="token"
+                           value="{{ token }}">
+
+                    <label for="file">
+                        Select a file ({{ extension }})
+                    </label>
+
+                    <input type="file"
+                           id="file"
+                           name="file"
+                           accept="{{ extension }}"
+                           required>
+
+                    <button type="submit">
+                        Upload
+                    </button>
+
+                </fieldset>
+
+            </form>
+
+            <br>
+
+            <h2>Files ({{ filenames | length }})</h2>
+
+            <section class="file-list">
+
+                {% for filename in filenames %}
+
+                    <article class="file-entry">
+
+                        <span class="filename">
+                            {{ filename }}
+                        </span>
+
+                        <div class="file-actions">
+
+                            <a class="view-button"
+                               href="{{ url_for(
+                                   'files.view',
+                                   folder=folder,
+                                   filename=filename
+                               ) }}">
+
+                                View
+
+                            </a>
+
+                            <form method="POST"
+                                  action="{{ url_for(
+                                      'files.delete',
+                                      folder=folder,
+                                      filename=filename
+                                  ) }}"
+                                  data-filename="{{ filename }}"
+                                  onsubmit="return confirm(
+                                      'Permanently delete ' +
+                                      this.dataset.filename + '?'
+                                  )">
+
+                                <input type="hidden"
+                                       name="token"
+                                       value="{{ token }}">
+
+                                <button type="submit"
+                                        class="delete-button">
+
+                                    Delete
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                {% else %}
+
+                    <p>This directory is empty.</p>
+
+                {% endfor %}
+
+            </section>
+
+
+        <!-- File preview -->
+
+        {% elif content is defined %}
+
+            <h2>{{ filename }}</h2>
+
+            <article class="file-preview">
+
+                <pre><code>{{ content }}</code></pre>
+
+            </article>
+
+        {% endif %}
+
+    </main>
+
+</body>
+
+</html>
+
+
