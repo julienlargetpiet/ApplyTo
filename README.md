@@ -1,3 +1,9 @@
+
+<p align="center">
+  <img src="static/favicon/favicon-256.png" alt="Logo" width="220">
+</p>
+
+
 # ApplyTo
 
 ApplyTo is a self-hosted web application that generates tailored job applications using LLMs, Jinja2 and LaTeX.
